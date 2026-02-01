@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>SignLink — Signup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="signup-page">
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="static/images/logo.png" alt="SignLink Logo" class="nav-logo">
+    </div>
+    <div class="nav-actions">
+      <a class="btn primary" href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card" style="max-width:720px;margin:0 auto">
+      <h2>Create an account</h2>
+      <p class="muted">Start your sign language journey</p>
+
+      <form id="signup-form" class="form">
+        <div class="input">
+          <label>Username</label>
+          <input id="new-username" required>
+        </div>
+        <div class="input">
+          <label>Email</label>
+          <input id="email" type="email" required>
+        </div>
+        <div class="input">
+          <label>Password</label>
+          <input id="new-password" type="password" required>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="btn primary" type="submit">Create account</button>
+          <div id="signup-msg" class="muted"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="signup_script.js"></script>
+</body>
+</html>

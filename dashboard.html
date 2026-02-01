@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>SignLink — Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    if (localStorage.getItem('isLoggedIn') !== 'true') {};
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="static/images/logo.png" alt="SignLink Logo" class="nav-logo">
+    </div>
+    <div class="nav-actions">
+      <button class="btn ghost" id="logout">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header-row">
+      <div>
+        <h2 style="margin:0;color:white">Welcome back</h2>
+        <div class="muted">Pick a mode to continue</div>
+      </div>
+
+      <div class="kpi">
+        <div class="stat">
+          <div class="num" id="words-num">0</div>
+          <div class="muted">Words learned</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="quiz-num">0</div>
+          <div class="muted">Quizzes completed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card" style="margin-bottom:18px">
+          <h3 style="margin:0;color:white">Translation Mode</h3>
+          <p class="muted">Translate hand signs from your webcam in real time.</p>
+          <div style="margin-top:12px">
+            <a class="btn primary" href="translation_mode.html">Start Translator</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0;color:white">Learning Hub</h3>
+          <p class="muted">Practice lessons, take quizzes and track progress.</p>
+          <div style="margin-top:12px">
+            <a class="btn primary" href="select_lesson.html">Start Lesson</a>
+            <a class="btn primary" href="select_quiz.html">Take Quiz</a>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h4 style="margin:0;color:white">Quick Actions</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+            <a class="btn primary" href="progress.html">View Progress</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <img src="static/images/home-clipart.png" alt="Clipart" class="home-clipart">
+
+  <script>
+    document.getElementById('logout')?.addEventListener('click', () => {
+      localStorage.removeItem('currentUser');
+      location = 'index.html';
+    });
+
+    async function refreshStats() {
+      const u = localStorage.getItem('currentUser');
+      if (!u) return;
+      const p = await fetch('/api/get_progress/' + u).then(r => r.json());
+      document.getElementById('words-num').innerText = p.words_learned || 0;
+      document.getElementById('quiz-num').innerText = p.quizzes_completed || 0;
+    }
+    window.addEventListener('load', refreshStats);
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Progress</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-section {
+      display: flex;
+      gap: 20px;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .chart-wrap {
+      flex: 1;
+      min-width: 350px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .table { color: white; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="static/images/logo.png" alt="SignLink Logo" class="nav-logo">
+    </div>
+    <div class="nav-actions">
+      <a class="btn primary" href="dashboard.html">Back</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h3 style="margin:0;color:white">Your Progress</h3>
+      <p class="muted">Summary of learning metrics</p>
+
+      <div style="display:flex;gap:12px;margin-top:14px">
+        <div class="stat">
+          <div class="num" id="words">0</div>
+          <div class="muted">Words learned</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="quizzes">0</div>
+          <div class="muted">Quizzes Completed</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="avg">0%</div>
+          <div class="muted">Avg Score</div>
+        </div>
+      </div>
+
+      <!-- ✅ Dual Line Charts -->
+      <div class="chart-section">
+        <div class="chart-wrap">
+          <canvas id="progressChart" height="120"></canvas>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="wordsChart" height="120"></canvas>
+        </div>
+      </div>
+
+      <h4 style="margin-top:18px;color:white">Quiz History</h4>
+      <table class="table" id="historyTable">
+        <thead>
+          <tr>
+            <th>Quiz #</th>
+            <th>Score</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="progress_client.js"></script>
+</body>
+</html>

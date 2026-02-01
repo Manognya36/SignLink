@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Lesson</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="static/images/logo.png" alt="SignLink Logo" class="nav-logo">
+    </div>
+    <div class="nav-actions">
+      <a class="btn ghost" href="learning.html">Back</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card" style="text-align:center;">
+      <img id="lesson-img" src="assets/hello.svg" alt="Lesson sign" class="learning-image">
+      <div id="phrase-text" class="current" style="color:var(--accent);font-weight:700;margin:12px 0 8px">HELLO</div>
+      <div class="muted">Practice this sign and mark as learned when ready.</div>
+
+      <div style="margin-top:18px" class="lesson-buttons">
+        <button id="prev" class="btn ghost">Prev</button>
+        <button id="mark-learned" class="btn primary">Mark Learned</button>
+        <button id="next" class="btn ghost">Next</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // preserve your existing lesson logic; adapted to element IDs used above
+  const lessons = [
+    {img:'assets/hello.svg', text:'HELLO'},
+    {img:'assets/thankyou.svg', text:'THANK YOU'},
+    {img:'assets/yes.svg', text:'YES'},
+    {img:'assets/no.svg', text:'NO'}
+  ];
+  let i = 0;
+  const img = document.getElementById('lesson-img'), txt = document.getElementById('phrase-text');
+
+  function render() {
+    img.src = lessons[i].img;
+    txt.innerText = lessons[i].text;
+  }
+
+  document.getElementById('prev').addEventListener('click', () => {
+    if(i > 0) { i--; render(); }
+  });
+
+  document.getElementById('next').addEventListener('click', () => {
+    if(i < lessons.length - 1) { i++; render(); }
+  });
+
+  document.getElementById('mark-learned').addEventListener('click', async () => {
+    const u = localStorage.getItem('currentUser');
+    if(!u) return alert('Not logged in');
+    // update server progress (keeps your existing endpoints)
+    let prog = await fetch('/api/get_progress/'+u).then(r=>r.json());
+    prog.words_learned = (prog.words_learned||0) + 1;
+    await fetch('/api/update_progress',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        username: u,
+        words_learned: prog.words_learned,
+        quizzes_completed: prog.quizzes_completed||0,
+        quiz_history: prog.quiz_history||[]
+      })
+    });
+    alert('Marked as learned — total: ' + prog.words_learned);
+    window.location.reload();
+  });
+
+  render();
+</script>
+</body>
+</html>

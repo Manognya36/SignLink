@@ -1,0 +1,136 @@
+:root{
+  --bg:#081228;
+  --card:#0d2238;
+  --muted: #9fb7d6;
+  --accent: #36b3ff;
+  --accent-2:#1ea7ff;
+  --glass: rgba(255,255,255,0.04);
+  --glass-2: rgba(255,255,255,0.02);
+  --radius:12px;
+  --maxw:1100px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* ======== GLOBAL BACKGROUND (applies to all pages) ======== */
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  color:#e6f0fb;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  /* unified background for all pages */
+  background: url('static/images/bg-main.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Existing layout styles (kept) */
+.hero-centered{display:flex;align-items:center;justify-content:center;height:100vh;padding:20px}
+.hero-card{background:linear-gradient(180deg,var(--card),#0a1f33);padding:36px;border-radius:14px;box-shadow:0 12px 40px rgba(2,8,23,0.6);max-width:680px;text-align:center;border:1px solid rgba(255,255,255,0.03)}
+.brand{font-size:44px;margin-bottom:6px;color:white}
+.tag{color:var(--muted);margin-bottom:18px;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#042235;box-shadow:0 10px 30px rgba(30,167,255,0.12)}
+.btn.large{padding:14px 26px;font-size:16px;border-radius:12px}
+.muted{color:#7f9db8;font-size:13px}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+.logo{font-weight:700;color:white}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.container{max-width:var(--maxw);margin:28px auto;padding:18px}
+.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.kpi{display:flex;gap:14px}
+.kpi .stat{background:var(--glass);padding:14px;border-radius:10px;min-width:120px;text-align:center}
+.kpi .stat .num{font-size:20px;color:var(--accent);font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:20px}
+.card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.webcam-placeholder{height:320px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px solid rgba(255,255,255,0.03)}
+.translation-box{margin-top:12px;background:var(--glass);padding:12px;border-radius:8px;color:var(--muted);min-height:60px;white-space:pre-wrap}
+.form{max-width:520px;margin:12px 0}
+.input{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.input label{color:var(--muted);font-size:13px}
+.input input, .input select{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf6ff}
+.options{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.option-btn{padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);text-align:left;cursor:pointer}
+.option-btn.correct{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.25);color:#bff7d6}
+.option-btn.wrong{background:rgba(220,38,38,0.08);border-color:rgba(220,38,38,0.18);color:#ffc6c6}
+.table{width:100%;border-collapse:collapse;margin-top:12px}
+.table th, .table td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left;color:var(--muted)}
+.chart-wrap{height:280px;margin-top:12px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.kpi{flex-wrap:wrap;gap:10px}}
+
+/* ====== SignLink UI Enhancements ====== */
+
+/* ---------- Logo + Navbar ---------- */
+.navbar .logo {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.nav-logo {
+  width:92px;
+  height:auto;
+  display:block;
+}
+
+/* top logo used on the index hero */
+.logo-top {
+  display:block;
+  margin:20px auto 10px;
+  width:120px;
+}
+
+/* ---------- Learning Hub ---------- */
+.learning-container {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:85vh;
+  text-align:center;
+}
+
+.learning-image {
+  width:250px;
+  margin-bottom:20px;
+  display:block;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.meaning-text, .meaning {
+  font-size:20px;
+  margin-bottom:20px;
+  color: #eaf6ff;
+}
+
+/* lesson buttons */
+.lesson-buttons, .buttons {
+  display:flex;
+  gap:12px;
+  justify-content:center;
+}
+
+/* ---------- Home Page Corner Art (dashboard clipart) ---------- */
+.home-clipart {
+  position: absolute;
+  bottom: 52px;       /* adjust vertical placement */
+  right: 152px;       /* adjust horizontal placement */
+  width: 280px;       /* 🔹 increase or decrease to resize */
+  height: auto;
+  opacity: 0.95;     
+}
+
+/* smaller display tweaks */
+@media (max-width:720px){
+  .nav-logo{width:72px}
+  .logo-top{width:100px}
+  .home-clipart{width:90px;bottom:12px;right:12px}
+}
+
+#translation-area {
+  transition: all 0.3s ease;
+  font-size: 2rem;
+  text-align: center;
+  color: #00e0ff;
+  font-weight: bold;
+  margin-top: 10px;
+  min-height: 50px;
+}

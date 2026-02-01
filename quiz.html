@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .learning-image { width:320px; height:320px; object-fit:contain; border-radius:12px;
+                      border:2px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05);
+                      padding:10px; box-shadow:0 0 10px rgba(0,0,0,0.4); }
+    .options { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .option-btn { padding:10px 12px; border-radius:10px; background:transparent;
+                  border:1px solid rgba(255,255,255,0.06); color:var(--muted); cursor:pointer; }
+    .option-btn.correct { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25); color:#bff7d6; }
+    .option-btn.wrong { background: rgba(220,38,38,0.08); border-color: rgba(220,38,38,0.18); color:#ffc6c6; }
+  </style>
+</head>
+<body class="learning-page">
+  <nav class="navbar">
+    <div class="logo"><img src="static/images/logo.png" alt="SignLink" class="nav-logo"></div>
+    <div class="nav-actions">
+      <a class="btn primary" href="progress.html">View Progress</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h3 style="color:white;margin:0">Quiz Mode</h3>
+      <p class="muted">Select the correct meaning for each sign</p>
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+        <img id="qimg" class="learning-image" src="">
+        <div style="flex:1;min-width:260px;">
+          <div class="muted" id="question">Which sign is this?</div>
+          <div id="options" class="options"></div>
+          <p id="feedback" class="muted" style="margin-top:10px"></p>
+          <button id="nextq" class="btn primary" style="margin-top:10px;">Next Question</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSONS = {
+      1: ['HELLO','THANK_YOU','PLEASE','SORRY','YES','NO','GOOD','BAD','HELP','BYE'],
+      2: ['WHO','WHAT','WHERE','WHEN','WHY','HOW','FRIEND','NAME','UNDERSTAND','AGAIN'],
+      3: ['HAPPY','SAD','ANGRY','TIRED','HUNGRY','THIRSTY','LOVE','ASK','WANT','BORED']
+    };
+    const lesson = localStorage.getItem('selectedQuiz') || '1';
+    const WORDS = LESSONS[lesson];
+    const qimg = document.getElementById('qimg');
+    const opts = document.getElementById('options');
+    const fb = document.getElementById('feedback');
+    const next = document.getElementById('nextq');
+    const user = localStorage.getItem('currentUser');
+
+    function sanitize(w){return w.toLowerCase().replace(/\s+/g,'');}
+    function shuffle(a){return a.sort(()=>Math.random()-0.5);}
+    const order = shuffle([...WORDS.keys()]);
+    let qi=0,score=0;
+
+    function showQ(){
+      if(qi>=order.length) return finishQuiz();
+      const correct = WORDS[order[qi]];
+      qimg.src = `static/images/learning/${sanitize(correct)}.png`;
+      const wrongs = WORDS.filter(w=>w!==correct).sort(()=>Math.random()-0.5).slice(0,3);
+      const options = shuffle([...wrongs, correct]);
+      opts.innerHTML = ''; fb.innerText = '';
+      options.forEach(opt=>{
+        const b=document.createElement('button');
+        b.className='option-btn';
+        b.innerText=opt;
+        b.onclick=()=>{
+          Array.from(opts.children).forEach(x=>x.disabled=true);
+          if(opt===correct){b.classList.add('correct');fb.innerText='✅ Correct!';score++;}
+          else {b.classList.add('wrong');fb.innerText='❌ Correct: '+correct;}
+          next.disabled=false;
+        };
+        opts.appendChild(b);
+      });
+      next.disabled=true;
+    }
+
+    async function finishQuiz(){
+      alert(`🎉 Quiz done — Score ${score}/${WORDS.length}`);
+      if(user){
+        const key=`quiz${lesson}_done_${user}`;
+        if(!localStorage.getItem(key)){
+          localStorage.setItem(key,'1');
+          try{
+            const p=await fetch('/api/get_progress/'+user).then(r=>r.json());
+            p.quizzes_completed=(p.quizzes_completed||0)+1;
+            p.quiz_history=p.quiz_history||[];
+            p.quiz_history.push({date:new Date().toISOString(),score:score,total:WORDS.length});
+            await fetch('/api/update_progress',{method:'POST',headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({username:user,words_learned:p.words_learned||0,quizzes_completed:p.quizzes_completed,quiz_history:p.quiz_history})});
+          }catch(e){console.warn(e);}
+        }
+      }
+      localStorage.setItem(`quiz${lesson}_score_${user}`, `${score}/${WORDS.length}`);
+      location.href='select_quiz.html';
+    }
+
+    next.onclick=()=>{qi++;if(qi>=order.length)finishQuiz();else showQ();};
+    showQ();
+  </script>
+</body>
+</html>

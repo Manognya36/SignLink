@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>SignLink — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="static/images/logo.png" alt="SignLink Logo" class="nav-logo">
+    </div>
+    <div class="nav-actions">
+      <a class="btn primary" href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card" style="max-width:720px;margin:0 auto">
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to continue</p>
+      <form id="login-form" class="form">
+        <div class="input"><label>Username</label><input id="username" required></div>
+        <div class="input"><label>Password</label><input id="password" type="password" required></div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="btn primary" type="submit">Sign in</button>
+          <div id="login-msg" class="muted"></div>
+        </div>
+        <div class="muted" style="margin-top:12px;">
+          New user? <a href="signup.html" style="color: white; text-decoration: underline; font-weight: bold;">Create a new account</a>
+        </div>
+      </form>
+    </div>
+  </div>
+<script src="login_script.js"></script>
+</body>
+</html>

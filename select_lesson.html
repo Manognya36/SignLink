@@ -1,0 +1,44 @@
+in <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Select Lesson</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .center-card { display:flex; align-items:center; justify-content:center; min-height:70vh; }
+    .lesson-list { display:flex; flex-direction:column; gap:16px; width:100%; max-width:560px; }
+    .lesson-card { background:var(--card); padding:18px; border-radius:12px; cursor:pointer;
+                   display:flex; align-items:center; justify-content:space-between;
+                   border:1px solid rgba(255,255,255,0.02); transition:0.2s; }
+    .lesson-card:hover { background:rgba(255,255,255,0.05); }
+    .lesson-card h3 { margin:0; color:white; font-size:18px; }
+  </style>
+</head>
+<body class="learning-page">
+  <nav class="navbar">
+    <div class="logo"><img src="static/images/logo.png" alt="SignLink" class="nav-logo"></div>
+    <div class="nav-actions">
+      <a class="btn primary" href="dashboard.html">Home</a>
+    </div>
+  </nav>
+
+  <div class="container center-card">
+    <div>
+      <h2 style="color:white;text-align:center;margin-bottom:18px">Select a Lesson</h2>
+      <div class="lesson-list">
+        <div class="lesson-card" onclick="selectLesson(1)"><h3>Lesson 1: Basic Communication Words</h3></div>
+        <div class="lesson-card" onclick="selectLesson(2)"><h3>Lesson 2: Everyday Interaction</h3></div>
+        <div class="lesson-card" onclick="selectLesson(3)"><h3>Lesson 3: Expressing Feelings & Needs</h3></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectLesson(n){
+      localStorage.setItem('selectedLesson', n);
+      location.href = 'learning.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.addEventListener('load', async ()=>{ const u = localStorage.getItem('currentUser'); if(!u) return; document.getElementById('profile-name').innerText = u; const p = await fetch('/api/get_progress/'+u).then(r=>r.json()); document.getElementById('user-email').innerText = u + '@local'; });

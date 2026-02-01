@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .learning-container {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      margin-top:50px;
+      text-align:center;
+    }
+    .learning-image {
+      width:320px;
+      height:320px;
+      object-fit:contain;
+      border-radius:12px;
+      border:2px solid rgba(255,255,255,0.1);
+      background:rgba(255,255,255,0.05);
+      padding:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.4);
+    }
+    .meaning-text {
+      color:white;
+      font-size:1.3rem;
+      letter-spacing:0.5px;
+      margin-bottom:8px;
+    }
+    .buttons {
+      display:flex;
+      gap:12px;
+      margin-top:10px;
+    }
+
+    /* Toast message styling */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 191, 255, 0.9);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      z-index: 9999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-5px);
+    }
+  </style>
+</head>
+<body class="learning-page">
+  <nav class="navbar">
+    <div class="logo"><img src="static/images/logo.png" alt="SignLink" class="nav-logo"></div>
+    <div class="nav-actions">
+      <a class="btn primary" href="progress.html">View Progress</a>
+      <a class="btn primary" href="dashboard.html">Home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card learning-container">
+      <h3 style="color:white">Learning Hub</h3>
+      <p class="muted">Practice signs for this lesson</p>
+      <img id="signImg" class="learning-image" src="">
+      <p id="meaningText" class="meaning-text"></p>
+      <div class="buttons">
+        <button id="prevBtn" class="btn primary">Prev</button>
+        <button id="markReadBtn" class="btn primary">Mark Learned</button>
+        <button id="nextBtn" class="btn primary">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSONS = {
+      1: ['HELLO','THANK_YOU','PLEASE','SORRY','YES','NO','GOOD','BAD','HELP','BYE'],
+      2: ['WHO','WHAT','WHERE','WHEN','WHY','HOW','FRIEND','NAME','UNDERSTAND','AGAIN'],
+      3: ['HAPPY','SAD','ANGRY','TIRED','HUNGRY','THIRSTY','LOVE','ASK','WANT','BORED']
+    };
+
+    const lesson = localStorage.getItem('selectedLesson') || '1';
+    const WORDS = LESSONS[lesson];
+    let idx = 0;
+    const img = document.getElementById('signImg');
+    const text = document.getElementById('meaningText');
+    const user = localStorage.getItem('currentUser');
+
+    function sanitize(word){ return word.toLowerCase().replace(/\s+/g,''); }
+
+    function showWord(){
+      const w = WORDS[idx];
+      img.src = `static/images/learning/${sanitize(w)}.png`;
+      text.innerText = "Meaning: " + w;
+    }
+
+    document.getElementById('nextBtn').onclick = () => { if(idx < WORDS.length-1) idx++; showWord(); };
+    document.getElementById('prevBtn').onclick = () => { if(idx > 0) idx--; showWord(); };
+
+    async function incWordOnce(user, lesson, word){
+      const key = `learned_${lesson}_${sanitize(word)}_${user}`;
+      if(localStorage.getItem(key)) return;
+      localStorage.setItem(key,'1');
+      try{
+        const prog = await fetch('/api/get_progress/' + user).then(r=>r.json());
+        prog.words_learned = (prog.words_learned || 0) + 1;
+        await fetch('/api/update_progress', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            username:user,
+            words_learned:prog.words_learned,
+            quizzes_completed:prog.quizzes_completed||0,
+            quiz_history:prog.quiz_history||[]
+          })
+        });
+      }catch(e){ console.warn(e); }
+    }
+
+    // Custom toast notification
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerText = message;
+      document.body.appendChild(toast);
+
+      // Fade in
+      setTimeout(() => toast.classList.add('show'), 100);
+
+      // Fade out and remove
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 500);
+      }, 2500);
+    }
+
+    document.getElementById('markReadBtn').onclick = async ()=>{
+      if(!user) return showToast('⚠️ Not logged in');
+      await incWordOnce(user,lesson,WORDS[idx]);
+      showToast(`✅ Marked "${WORDS[idx]}" as learned`);
+      // mark lesson done if all words learned
+      const learned = WORDS.every(w => localStorage.getItem(`learned_${lesson}_${sanitize(w)}_${user}`));
+      if(learned){
+        localStorage.setItem(`lesson${lesson}_done_${user}`,'1');
+        showToast(`🎉 Lesson ${lesson} completed!`);
+      }
+    };
+
+    showWord();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Select Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .center-card { display:flex; align-items:center; justify-content:center; min-height:70vh; }
+    .quiz-list { display:flex; flex-direction:column; gap:16px; width:100%; max-width:560px; }
+    .quiz-card { background:var(--card); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.02);
+                 cursor:pointer; display:flex; align-items:center; justify-content:space-between; transition:0.2s; }
+    .quiz-card:hover { background:rgba(255,255,255,0.05); }
+    .quiz-card h3 { margin:0; color:white; font-size:18px; }
+  </style>
+</head>
+<body class="learning-page">
+  <nav class="navbar">
+    <div class="logo"><img src="static/images/logo.png" alt="SignLink" class="nav-logo"></div>
+    <div class="nav-actions">
+      <a class="btn primary" href="dashboard.html">Home</a>
+    </div>
+  </nav>
+
+  <div class="container center-card">
+    <div>
+      <h2 style="color:white;text-align:center;margin-bottom:18px">Select a Quiz</h2>
+      <div class="quiz-list">
+        <div class="quiz-card" onclick="selectQuiz(1)"><h3>Quiz 1: Basic Communication</h3></div>
+        <div class="quiz-card" onclick="selectQuiz(2)"><h3>Quiz 2: Everyday Interaction</h3></div>
+        <div class="quiz-card" onclick="selectQuiz(3)"><h3>Quiz 3: Expressing Feelings & Needs</h3></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectQuiz(n){
+      localStorage.setItem('selectedQuiz', n);
+      location.href = 'quiz.html';
+    }
+  </script>
+</body>
+</html>
